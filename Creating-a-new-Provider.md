@@ -1,0 +1,45 @@
+## Resources available in a provider class  
+`this.req` - the request  
+`this.body` - the request body  
+`this.payload` - a object of `util\DiscordPayload`
+
+## Example for providers without multiple methods
+```js
+// {provider}.js
+// {link to the documentation of the provider}
+// ========
+const BaseProvider = require('../util/BaseProvider');
+
+class {provider} extends BaseProvider {
+    async parseData() {
+        //do your stuff here and add things to this.payload
+    }
+}
+```
+
+## Example for providers with multiple methods
+```js
+// {provider}.js
+// {link to the documentation of the provider}
+// ========
+const BaseProvider = require('../util/BaseProvider');
+
+class {provider} extends BaseProvider {
+    constructor(){
+        super();
+        //do some stuff that should be available on all sub methods (e.g. setting the discord embed color)
+    }
+
+    async getType(){
+        //return the method that is used for this request.
+        //e.g. for GitLab we returning `this.body.object_kind`
+        return {provider.method};
+    }
+
+    //every type will be formated as camelCase
+    //e.g. merge_request will be mergeRequest
+    async {typeName}() {
+        //do your stuff here and add things to this.payload
+    }
+}
+```
