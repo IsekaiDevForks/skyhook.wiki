@@ -32,8 +32,9 @@ class {provider} extends BaseProvider {
 
     async getType(){
         //return the method that is used for this request.
-        //e.g. for GitLab we returning `this.body.object_kind`
-        return {provider.method};
+        //e.g. for GitLab we returning `this.body.object_kind`  
+        //if this.body.object_kind would be merge_request it would execute the sub method mergeRequest in this class here.
+        return {providerType};
     }
 
     //every type will be formated as camelCase
