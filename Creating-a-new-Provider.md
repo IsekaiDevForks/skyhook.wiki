@@ -1,6 +1,6 @@
 ## Resources available in a provider class  
-`this.req` - the request  
-`this.body` - the request body  
+`this.req` - whole HTTP request object ([Reference](http://expressjs.com/de/4x/api.html#req))  
+`this.body` - only the body of the request object  
 `this.payload` - a object of `util\DiscordPayload`
 
 ## Example for providers without multiple methods
